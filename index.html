@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hadas Time">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Hadas Time · יומן השעות שלי</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#171a35;--muted:#777b98;--line:#ececf5;--paper:#fff;--purple:#7667f4;--pink:#ed72b5;--mint:#46c6b2;--night:#11152e;--shadow:0 18px 50px rgba(34,31,83,.08)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 8%,#fce8f4 0,transparent 25%),radial-gradient(circle at 95% 18%,#e8eaff 0,transparent 26%),#f7f7fc;color:var(--ink);font-family:'Heebo',Arial,sans-serif}
+button,input,select{font:inherit}.wrap{max-width:1080px;margin:auto;padding:24px 20px 54px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:18px;letter-spacing:-.4px}.brandmark{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#7768f5,#ed75b6);display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 8px 20px #8875ef55}.topmeta{color:var(--muted);font-size:13px;background:#fff9;padding:9px 14px;border:1px solid #fff;border-radius:30px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:30px 32px 26px;background:linear-gradient(115deg,#171a3a 0%,#34316e 55%,#745ce0 100%);color:#fff;box-shadow:0 22px 55px #342b7650}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:330px;height:330px;background:linear-gradient(135deg,#ee82bd66,#8b78ff22);left:-90px;top:-190px}.hero:after{width:220px;height:220px;border:1px solid #ffffff24;left:19%;bottom:-165px}
+.hero-content{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}.eyebrow{font-size:13px;color:#d5d2ff;font-weight:600;letter-spacing:.4px}.hero h1{font-size:clamp(27px,4vw,38px);line-height:1.2;margin:8px 0 4px;font-weight:900;letter-spacing:-1px}.hero p{margin:0;color:#d7d5f4;font-size:14px}.clockbox{text-align:center;min-width:210px;padding:16px 24px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff25;backdrop-filter:blur(10px)}.clock{font-size:42px;font-weight:800;letter-spacing:1px;direction:ltr;font-variant-numeric:tabular-nums;line-height:1.1}.clocklabel{font-size:12px;color:#d7d5f4;margin-top:5px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;position:relative;z-index:2}.actions button{border:0;border-radius:14px;padding:13px 18px;font-weight:800;font-size:14px;cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s}.actions button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04)}.actions button:disabled{opacity:.42;cursor:not-allowed}.primary{background:#fff;color:#27234f;box-shadow:0 8px 20px #080a251c}.green{background:linear-gradient(135deg,#43c9ae,#27a990);color:white;box-shadow:0 8px 20px #1db59b40}.red{background:#f37d9a;color:white}.blue{background:linear-gradient(135deg,#8173ff,#a17bfa);color:white}.secondary{background:#ffffff17;color:white;border:1px solid #ffffff32!important}.status{margin-top:17px;color:#e3e1ff;font-size:13px;display:flex;align-items:center;gap:8px}.status:before{content:"";width:7px;height:7px;background:#62e3c6;border-radius:50%;box-shadow:0 0 0 4px #62e3c622}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:28px 2px 13px}.section-heading h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-.3px}.section-heading span{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:17px}.card{background:var(--paper);border:1px solid #eeedf6;border-radius:22px;padding:19px;box-shadow:var(--shadow)}.stat{position:relative;overflow:hidden;min-height:124px}.stat:after{content:"";position:absolute;width:76px;height:76px;border-radius:50%;left:-22px;bottom:-35px;background:var(--wash,#f0edff)}.stat-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600}.stat-icon{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--wash,#f0edff);font-size:16px}.stat strong{display:block;font-size:28px;font-weight:900;margin-top:11px;letter-spacing:-.5px;position:relative;z-index:1}.money{color:#21a58f}
+.panel{margin-top:16px}.monthhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.monthhead h2{margin:0;font-size:18px}.monthnav{display:flex;align-items:center;gap:7px}.monthnav button{border:1px solid var(--line);background:#fafaff;border-radius:11px;width:34px;height:34px;font-size:19px;cursor:pointer;color:#55517e}.monthnav button:hover{background:#efedff}.muted{color:var(--muted);font-size:13px}.monthstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.mini{padding:12px 14px;border-radius:15px;background:#f8f8fd}.mini small{color:var(--muted);font-size:12px}.mini strong{display:block;font-size:19px;margin-top:4px;font-weight:800}.progress-wrap{height:11px;border-radius:20px;background:#efeff7;overflow:hidden;margin-top:18px}.progress{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#7969f5,#ed78b7);transition:width .7s ease}.summaryline{font-size:12px;color:var(--muted);margin-top:9px}
+.shift-list{margin-top:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid #f0eff6}.row:last-child{border:0}.row b{font-weight:800}.shift-time{direction:ltr;unicode-bidi:embed;font-weight:700;color:#55517e}.row .muted{margin-top:4px}.smallbtn{border:1px solid #e9e7f6!important;background:#f8f7ff!important;color:#665bd0!important;padding:7px 12px!important;border-radius:10px!important;font-size:12px!important;margin-top:7px}.empty{text-align:center;color:var(--muted);padding:26px 12px}
+.settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:10px 0 6px}input,select{width:100%;padding:12px 13px;border:1px solid #e5e4ef;border-radius:12px;font-size:15px;background:#fbfbfe;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}input:focus{border-color:#9388f7;box-shadow:0 0 0 3px #9388f722}.fullbtn{width:100%;margin-top:16px!important}.tool-actions{display:flex;gap:9px;flex-wrap:wrap}.tool-actions button{border:1px solid #e8e7f1;background:#f8f8fd;color:#4d4a70;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer}.foot{text-align:center;color:#999ab0;font-size:12px;line-height:1.7;margin:25px auto 0;max-width:600px}
+.hidden{display:none!important}#manualModal{position:fixed;inset:0;background:#11152eb8;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}#manualModal>.card{width:min(460px,100%);max-height:90vh;overflow:auto;border-radius:24px;padding:24px}.modal-actions{display:flex;gap:10px;margin-top:18px}.modal-actions button{flex:1;border:0;border-radius:12px;padding:13px;font-weight:800;cursor:pointer}
+@media(max-width:760px){.wrap{padding:16px 13px 36px}.hero{padding:23px 20px;border-radius:25px}.hero-content{grid-template-columns:1fr;gap:18px}.clockbox{display:flex;align-items:center;justify-content:center;gap:13px;padding:11px 15px;min-width:0;width:max-content}.clock{font-size:30px}.clocklabel{margin:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:16px;border-radius:19px}.stat{min-height:112px}.stat strong{font-size:25px}.monthstats{grid-template-columns:repeat(2,1fr);gap:8px}.settings-grid{grid-template-columns:repeat(2,1fr)}.actions button{flex:1 1 calc(50% - 8px);padding:13px 9px}.section-heading{margin-top:23px}}
+@media(max-width:390px){.settings-grid{grid-template-columns:1fr 1fr}.topmeta{font-size:11px;padding:8px 10px}.brand{font-size:16px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><div class="brand"><div class="brandmark">✦</div><span>HADAS <span style="color:#8174ed">TIME</span></span></div><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end">
+    <button id="installBtn" type="button" style="display:none;border:1px solid #e8e7f1;background:#fff;color:#514b91;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer">＋ התקנה</button>
+    <div class="topmeta" id="todayDate"></div>
+  </div></div>
+  <header class="hero">
+    <div class="hero-content">
+      <div><div class="eyebrow">המרחב האישי שלך לניהול זמן</div><h1 id="greeting">שלום הדס</h1><p>כל יום מתחיל בזמן שלך. בואי נעשה סדר בשעות ✨</p></div>
+      <div class="clockbox"><div class="clock" id="liveClock">00:00:00</div><div class="clocklabel" id="clockLabel">השעה עכשיו</div></div>
+    </div>
+    <div class="actions">
+      <button class="green" id="inBtn" onclick="clockIn()">▶ כניסה לעבודה</button>
+      <button class="primary" id="outBtn" onclick="clockOut()" disabled>■ יציאה מהעבודה</button>
+      <button class="secondary" id="breakBtn" onclick="toggleBreak()" disabled>☕ יציאה להפסקה</button>
+      <button class="secondary" id="manualBtn" onclick="showManual()">＋ הוספת משמרת ידנית</button>
+    </div>
+    <div class="status" id="status">עדיין לא התחלת משמרת היום</div>
+  </header>
+
+  <div class="section-heading"><h2>במבט מהיר</h2><span>הנתונים שלך מתעדכנים בזמן אמת</span></div>
+  <div class="stats">
+    <div class="card stat" style="--wash:#eeebff"><div class="stat-head"><span>שעות עבודה היום</span><span class="stat-icon">◷</span></div><strong id="todayHours">0:00</strong></div>
+    <div class="card stat" style="--wash:#e6faf5"><div class="stat-head"><span>שכר משוער היום</span><span class="stat-icon">₪</span></div><strong class="money" id="todayPay">₪0</strong></div>
+    <div class="card stat" style="--wash:#fff0f7"><div class="stat-head"><span>שעות החודש</span><span class="stat-icon">▦</span></div><strong id="monthHours">0:00</strong></div>
+    <div class="card stat" style="--wash:#fff5e8"><div class="stat-head"><span>שכר משוער החודש</span><span class="stat-icon">↗</span></div><strong class="money" id="monthPay">₪0</strong></div>
+  </div>
+
+  <div class="section-heading"><h2>ההתקדמות החודשית</h2><span>היעד שלך – 165 שעות</span></div>
+  <section class="card panel">
+    <div class="monthhead"><div><h2>החודש שלי</h2><div id="monthLabel" class="muted"></div></div><div class="monthnav"><button onclick="changeMonth(-1)" aria-label="חודש קודם">‹</button><button onclick="changeMonth(1)" aria-label="חודש הבא">›</button></div></div>
+    <div class="monthstats">
+      <div class="mini"><small>ימי עבודה</small><strong id="daysCount">0</strong></div>
+      <div class="mini"><small>ממוצע שעות ליום</small><strong id="avgHours">0:00</strong></div>
+      <div class="mini"><small>יעד חודשי</small><strong id="targetLabel">165 שעות</strong></div>
+      <div class="mini"><small>נותרו ליעד</small><strong id="remaining">165:00</strong></div>
+    </div>
+    <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+    <div class="summaryline" id="progressText">0% מהיעד</div>
+  </section>
+
+  <div class="section-heading"><h2>המשמרות שלי</h2><span>כל מה שעבדת, במקום אחד</span></div>
+  <section class="card panel"><div id="shiftList" class="shift-list empty">עדיין אין משמרות בחודש הזה</div></section>
+
+  <div class="section-heading"><h2>הגדרות אישיות</h2><span>אפשר לשנות בכל רגע</span></div>
+  <section class="card panel">
+    <div class="settings-grid">
+      <div><label>שם לתצוגה</label><input id="nameInput" value="הדס"></div>
+      <div><label>שכר לשעה (₪)</label><input id="rateInput" type="number" min="0" step="0.5" value="37"></div>
+      <div><label>יעד שעות חודשי</label><input id="targetInput" type="number" min="1" value="165"></div>
+      <div><label>שעת תחילת יום רגילה</label><input id="defaultIn" type="time" value="08:00"></div>
+      <div><label>שעת סיום רגילה</label><input id="defaultOut" type="time" value="17:00"></div>
+    </div>
+    <button class="blue fullbtn" onclick="saveSettings()">שמירת הגדרות</button>
+    <p class="muted">הפסקות לא נספרות בזמן שהשעון מושהה. לחצי על חזרה מהפסקה כדי להמשיך לצבור שעות.</p>
+  </section>
+
+  <div class="section-heading"><h2>כלים נוספים</h2><span>הנתונים נשארים שלך</span></div>
+  <section class="card panel"><div class="tool-actions">
+    <button class="blue" onclick="exportCSV()">⇩ ייצוא החודש לאקסל</button>
+    <button onclick="showManual()">＋ תיקון / הוספה ידנית</button>
+    <button onclick="backup()">שמירת גיבוי</button>
+    <button onclick="document.getElementById('restoreFile').click()">שחזור מגיבוי</button>
+    <input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restore(event)">
+  </div></section>
+  <div class="foot">הנתונים נשמרים במכשיר הזה. מומלץ לשמור גיבוי מדי פעם.<br>השכר המוצג הוא אומדן לפי תעריף שעתי, לפני ניכויים ותוספות.<br><b>טיפ:</b> אפשר להוסיף את Hadas Time למסך הבית ולפתוח אותו כמו אפליקציה.</div>
+</div>
+<div id="manualModal" class="hidden"><div class="card">
+  <h2 style="margin:0 0 6px">הוספת משמרת ידנית</h2><div class="muted">השלימי את פרטי המשמרת לשמירה ביומן</div>
+  <label>תאריך</label><input type="date" id="mDate">
+  <div class="settings-grid" style="grid-template-columns:repeat(2,1fr)"><div><label>כניסה</label><input type="time" id="mIn"></div><div><label>יציאה</label><input type="time" id="mOut"></div><div><label>הפסקה בדקות</label><input type="number" id="mBreak" min="0" value="30"></div></div>
+  <div class="modal-actions"><button class="green" onclick="addManual()">שמירת משמרת</button><button style="background:#f1f0f8;color:#514e70" onclick="hideManual()">ביטול</button></div>
+</div></div>
+<script>
+const KEY='hadasWorkClock_v1';let data=JSON.parse(localStorage.getItem(KEY)||'null')||{settings:{name:'הדס',rate:37,target:165,defaultIn:'08:00',defaultOut:'17:00'},days:{},active:null};let viewDate=new Date();viewDate.setDate(1);
+const $=id=>document.getElementById(id);const pad=n=>String(n).padStart(2,'0');const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const parseDate=s=>new Date(s+'T00:00:00');const money=n=>'₪'+(n||0).toLocaleString('he-IL',{maximumFractionDigits:2});const fmtMin=m=>`${Math.floor(m/60)}:${pad(Math.floor(m%60))}`;function save(){localStorage.setItem(KEY,JSON.stringify(data))}function today(){return dateKey(new Date())}function dayObj(k){return data.days[k]||(data.days[k]={shifts:[]})}function greeting(){let h=new Date().getHours(),g=h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב';$('greeting').textContent=g+' '+data.settings.name;$('todayDate').textContent=new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())}
+function minsBetween(a,b){return Math.max(0,Math.round((new Date(b)-new Date(a))/60000))}function currentWorked(){if(!data.active)return 0;let now=Date.now(),start=new Date(data.active.segmentStart).getTime();return data.active.accumulated+(!data.active.onBreak?Math.max(0,Math.floor((now-start)/60000)):0)}function totals(k){let d=data.days[k];let m=(d?.shifts||[]).reduce((s,x)=>s+(x.minutes||0),0);if(data.active&&data.active.date===k)m+=currentWorked();return m}
+function render(){greeting();let k=today(),tm=totals(k),rate=+data.settings.rate||0;$('todayHours').textContent=fmtMin(tm);$('todayPay').textContent=money(tm/60*rate);let prefix=`${viewDate.getFullYear()}-${pad(viewDate.getMonth()+1)}`,keys=Object.keys(data.days).filter(x=>x.startsWith(prefix)),monthM=keys.reduce((s,x)=>s+totals(x),0);if(data.active&&data.active.date.startsWith(prefix)&&!keys.includes(data.active.date))monthM+=currentWorked();let days=keys.filter(x=>data.days[x].shifts?.length).length;if(data.active&&data.active.date.startsWith(prefix)&&!keys.includes(data.active.date))days++;$('monthLabel').textContent=new Intl.DateTimeFormat('he-IL',{month:'long',year:'numeric'}).format(viewDate);$('monthHours').textContent=fmtMin(monthM);$('monthPay').textContent=money(monthM/60*rate);$('daysCount').textContent=days;$('avgHours').textContent=fmtMin(days?Math.round(monthM/days):0);let target=(+data.settings.target||165)*60,rem=Math.max(0,target-monthM),pct=Math.min(100,target?monthM/target*100:0);$('targetLabel').textContent=(+data.settings.target||165)+' שעות';$('remaining').textContent=fmtMin(rem);$('progress').style.width=pct+'%';$('progressText').textContent=`${Math.round(pct)}% מהיעד · ${monthM>=target?'הגעת ליעד החודשי!':'עוד '+fmtMin(rem)+' שעות ליעד'}`;
+let list=keys.sort().reverse().map(key=>{let d=data.days[key],m=totals(key),sh=(d.shifts||[]).map(s=>`<div class="muted"><span class="shift-time">${s.start}–${s.end}</span> · ${fmtMin(s.minutes)} נטו</div>`).join('');return `<div class="row"><div><b>${new Intl.DateTimeFormat('he-IL',{weekday:'short',day:'numeric',month:'short'}).format(parseDate(key))}</b>${sh}</div><div style="text-align:left"><b>${fmtMin(m)}</b><div class="muted">${money(m/60*rate)}</div><button class="smallbtn" onclick="editDay('${key}')">עריכה</button></div></div>`}).join('');$('shiftList').innerHTML=list||'<div class="empty">עדיין אין משמרות בחודש הזה</div>';
+$('inBtn').disabled=!!data.active;$('outBtn').disabled=!data.active;$('breakBtn').disabled=!data.active;$('breakBtn').textContent=data.active?.onBreak?'▶ חזרה מהפסקה':'☕ יציאה להפסקה';$('status').textContent=!data.active?'עדיין לא התחלת משמרת היום':data.active.onBreak?'את בהפסקה – השעון מושהה':`התחלת לעבוד ב־${data.active.displayStart} · השעון פועל`;
+}
+function tick(){let d=new Date();$('liveClock').textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;$('clockLabel').textContent='השעה עכשיו';if(data.active)render()}function clockIn(){if(data.active)return;let now=new Date();data.active={date:today(),segmentStart:now.toISOString(),displayStart:pad(now.getHours())+':'+pad(now.getMinutes()),accumulated:0,onBreak:false};save();render()}function toggleBreak(){if(!data.active)return;let a=data.active,now=new Date();if(!a.onBreak){a.accumulated=currentWorked();a.onBreak=true;a.breakStart=now.toISOString()}else{a.onBreak=false;a.segmentStart=now.toISOString();delete a.breakStart}save();render()}function clockOut(){if(!data.active)return;let a=data.active,now=new Date(),worked=currentWorked(),end=pad(now.getHours())+':'+pad(now.getMinutes());if(a.onBreak){/* currentWorked excludes active break */}dayObj(a.date).shifts.push({start:a.displayStart,end,minutes:worked,breakMinutes:0});data.active=null;save();render();alert(`המשמרת נשמרה!\nעבדת ${fmtMin(worked)}\nשכר משוער: ${money(worked/60*(+data.settings.rate||0))}`)}
+function showManual(){let n=new Date();$('mDate').value=today();$('mIn').value=data.settings.defaultIn;$('mOut').value=data.settings.defaultOut;$('mBreak').value=30;$('manualModal').classList.remove('hidden')}function hideManual(){$('manualModal').classList.add('hidden')}function addManual(){let d=$('mDate').value,st=$('mIn').value,en=$('mOut').value,b=Math.max(0,+$('mBreak').value||0);if(!d||!st||!en){alert('יש למלא תאריך, שעת כניסה ויציאה');return}let a=new Date(d+'T'+st),z=new Date(d+'T'+en);if(z<=a)z.setDate(z.getDate()+1);let m=Math.max(0,minsBetween(a,z)-b);dayObj(d).shifts.push({start:st,end:en,minutes:m,breakMinutes:b});save();hideManual();render()}
+function editDay(k){let d=data.days[k];if(!d)return;let txt=d.shifts.map((s,i)=>`${i+1}. ${s.start}-${s.end} (${fmtMin(s.minutes)})`).join('\n');let choice=prompt('המשמרות ביום הזה:\n'+txt+'\n\nהקלידי מספר משמרת למחיקה, או השאירי ריק לביטול:');if(choice===null||choice==='')return;let i=+choice-1;if(i>=0&&i<d.shifts.length){if(confirm('למחוק את המשמרת שנבחרה?')){d.shifts.splice(i,1);if(!d.shifts.length)delete data.days[k];save();render()}}}
+function changeMonth(n){viewDate.setMonth(viewDate.getMonth()+n);render()}function saveSettings(){data.settings.name=$('nameInput').value.trim()||'הדס';data.settings.rate=Math.max(0,+$('rateInput').value||0);data.settings.target=Math.max(1,+$('targetInput').value||165);data.settings.defaultIn=$('defaultIn').value||'08:00';data.settings.defaultOut=$('defaultOut').value||'17:00';save();render();alert('ההגדרות נשמרו')}
+function exportCSV(){let prefix=`${viewDate.getFullYear()}-${pad(viewDate.getMonth()+1)}`,rows=[['תאריך','כניסה','יציאה','שעות נטו','שכר משוער (₪)']];Object.keys(data.days).filter(k=>k.startsWith(prefix)).sort().forEach(k=>data.days[k].shifts.forEach(s=>rows.push([k,s.start,s.end,(s.minutes/60).toFixed(2),(s.minutes/60*(+data.settings.rate||0)).toFixed(2)])));let csv='\ufeff'+rows.map(r=>r.join(',')).join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`יומן-שעות-${prefix}.csv`;a.click();URL.revokeObjectURL(a.href)}function backup(){let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='גיבוי-יומן-השעות-הדס.json';a.click();URL.revokeObjectURL(a.href)}function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.settings||!x.days)throw 0;data=x;save();loadSettings();render();alert('הגיבוי שוחזר')}catch{alert('קובץ גיבוי לא תקין')}};r.readAsText(f)}function loadSettings(){$('nameInput').value=data.settings.name;$('rateInput').value=data.settings.rate;$('targetInput').value=data.settings.target;$('defaultIn').value=data.settings.defaultIn;$('defaultOut').value=data.settings.defaultOut}
+loadSettings();render();tick();setInterval(tick,1000);
+
+// PWA: מאפשר פתיחה מהירה ממסך הבית ושימוש בסיסי גם ללא חיבור.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+let deferredInstallPrompt = null;
+const installButton = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installButton) installButton.style.display = 'inline-flex';
+});
+if (installButton) {
+  installButton.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installButton.style.display = 'none';
+    } else {
+      alert('באייפון: פתחי את האתר ב-Safari, לחצי על כפתור השיתוף ואז על „הוספה למסך הבית”.\\nבאנדרואיד: פתחי את האתר ב-Chrome ובחרי „התקנת אפליקציה” או „הוספה למסך הבית”.');
+    }
+  });
+  // iOS does not fire beforeinstallprompt; show a button with platform instructions.
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) installButton.style.display = 'inline-flex';
+}
+
+</script>
+</body></html>
